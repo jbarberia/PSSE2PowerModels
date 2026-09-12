@@ -31,24 +31,19 @@ using PSSE2PowerModels
 using PowerModels
 using Ipopt
 
-# Ruta al archivo .raw
-file_path = "ruta/a/tu_red.sav"
+psspy.case("input.sav")
+data_1 = build_pm_data()    
 
-# Convertir archivo PSS/E a datos de PowerModels
-pm_data = psse2pm(file_path)
+merge_zi_connected_buses!(data)
+correct_pv_bus_type!(data)
+set_ac_pf_start_values!(data)
+results = solve_ac_pf(data, optimizer)
 
-# Imprimir información básica del sistema
-println("Número de buses: ", length(pm_data["bus"]))
-println("Número de generadores: ", length(pm_data["gen"]))
+update_data!(data, results["solution"])
+flows = calc_branch_flow_ac(data)
+update_data!(data, flows)
 
-# Resolver el problema de Optimal Power Flow AC (AC-OPF)
-result = solve_ac_opf(pm_data, Ipopt.Optimizer)
-
-# Inspeccionar el estado del resultado
-println("Estado de la solución: ", result["termination_status"])
-println("Costo objetivo: ", result["objective"])
-
-# Exportar diccionario de PowerModels a un archivo .sav
-output_path = "red_modificada.sav"
-pm2psse(pm_data, output_path)
+psspy.case("input.sav")
+build_psse_data(data_1)
+psspy.save("output.sav")
 ```
