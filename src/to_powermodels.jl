@@ -73,6 +73,7 @@ function non_transformer_branch_to_pm()
             "shift" => 0.0,
             "transformer" => false,
             "switch" => brn["TYPE"][i] > 0,
+            "rate_a" => brn["RATEA"][i],
         )
     end
 
@@ -113,6 +114,7 @@ function transformer_branch_to_pm()
             "tm_min" => trn["RMIN"][i] / trn["RATIO2"][i],
             "tm_max" => trn["RMAX"][i] / trn["RATIO2"][i],
             "shift" => trn["ANGLE"][i] * pi / 180,
+            "rate_a" => trn["RATEA"][i],
             "transformer" => true,     
             # "tm_min" => trn["RMIN"][i],
             # "tm_max" => trn["RMAX"][i],
@@ -195,6 +197,7 @@ function three_winding_branch_to_pm()
             "control_mode" => tr3["CODE"][i],
             "vm_min" => tr3["VMIN"][i],
             "vm_max" => tr3["VMAX"][i],
+            "rate_a" => tr3["RATEA"][i],
         )
     end
 
