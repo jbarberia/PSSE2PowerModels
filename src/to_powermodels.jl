@@ -484,8 +484,8 @@ function build_pm_data()
         #    sw_idx += 1
         #else
             brn["index"] = br_idx
-            brn["angmin"] = -pi / 6
-            brn["angmax"] =  pi / 6
+            brn["angmin"] = brn["shift"] - pi / 6
+            brn["angmax"] = brn["shift"] + pi / 6
             pm_data["branch"][string(br_idx)] = brn
             br_idx += 1
         #end
